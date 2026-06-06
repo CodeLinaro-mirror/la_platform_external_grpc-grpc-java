@@ -33,9 +33,9 @@ java_library_host {
         "grpc-java-api",
         "grpc-java-core",
         "grpc-java-protobuf-lite",
-        "com.google.api.grpc_proto-google-common-protos-prebuilt-jar",
         "jsr305",
         "guava",
+        "libgoogleapis-status-proto-java",
         "libprotobuf-java-full",
         "libprotobuf-java-util-full",
     ],
@@ -46,4 +46,22 @@ java_library_host {
             enabled: true,
         },
     },
+}
+
+// Exposes the StatusProto for Android proto-lite usage.
+java_library {
+    name: "grpc-java-protobuf-status-lite",
+    srcs: [
+        "src/main/java/io/grpc/protobuf/StatusProto.java",
+    ],
+    libs: [
+        "grpc-java-api",
+        "grpc-java-core",
+        "grpc-java-protobuf-lite",
+        "jsr305",
+        "guava",
+    ],
+    static_libs: [
+        "googleapis-status-java-proto-lite",
+    ],
 }
